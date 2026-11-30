@@ -11,17 +11,17 @@ SEED = "Handright"
 
 def main():
     print("Test by naked eyes:")
-    _watch_gird_layout()
-    _like_it()
+    # _watch_gird_layout()
+    # _like_it()
     _watch_flow_layout()
-    _like_it()
+    # _like_it()
 
 
 def _watch_flow_layout():
     path = "backgrounds/even-odd-letter/"
-    image1 = PIL.Image.open(abs_path(path + "村庄信笺纸.jpg"))
+    image1 = PIL.Image.open(abs_path(path + "icon.png"))
     image2 = PIL.Image.open(abs_path(path + "树信笺纸.jpg"))
-    assert image1.mode == "RGB"
+    # assert image1.mode == "RGB"
     assert image2.mode == "RGB"
 
     template1 = Template(
@@ -32,6 +32,7 @@ def _watch_flow_layout():
         bottom_margin=560,
         line_spacing=88,
         font=get_default_font(74),
+        ink_depth_sigma=100,
     )
     template2 = Template(
         background=image2.resize(size=(image2.size[0] * 2, image2.size[1] * 2)),
@@ -45,7 +46,7 @@ def _watch_flow_layout():
     templates = (template1, template2)
     with open(abs_path("texts/从百草园到三味书屋.txt"), encoding="utf-8") as f:
         text = f.read()
-    images = handwrite(text, templates, seed=SEED)
+    images = handwrite(text, templates, seed=SEED, save_to_file=True, export_pdf=False)
     for im in images:
         im.show()
 
@@ -66,6 +67,7 @@ def _watch_gird_layout():
         font_size_sigma=0.3,
         word_spacing_sigma=0.8,
         line_spacing_sigma=1,
+        # ink_depth_sigma=0,
         features={Feature.GRID_LAYOUT},
     )
     with open(abs_path("texts/荷塘月色.txt"), encoding="utf-8") as f:

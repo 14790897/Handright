@@ -19,3 +19,8 @@ __pycache__/
 
 # mypy
 .mypy_cache
+*.exe
+/hand0/
+*.pdf
+
+.pypirc
