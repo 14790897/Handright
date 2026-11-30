@@ -2,6 +2,7 @@
 import itertools
 import math
 import io
+import random
 
 from handright._exceptions import *
 from handright._template import *
@@ -146,11 +147,11 @@ def _draw_page(page, text, start: int, tpl: Template, rand: random.Random) -> in
 
             # 随机选择一个字符进行替换 9.1
             if rand.random() < tpl.get_strikethrough_probability():
-                wrong_char_index = random.randint(0, len(text) - 1)
+                wrong_char_index = rand.randint(0, len(text) - 1)
                 wrong_end_chars = end_chars + " "
                 # 检查字符是否在排除列表中
                 while text[wrong_char_index] in wrong_end_chars:
-                    wrong_char_index = random.randint(0, len(text) - 1)
+                    wrong_char_index = rand.randint(0, len(text) - 1)
                 wrong_char = text[wrong_char_index]
 
                 origin_x = x
